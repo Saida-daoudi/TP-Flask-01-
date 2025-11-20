@@ -1,0 +1,303 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color: #fff;
+    background: #0f1724;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.4;
+    position: relative;
+    min-height: 100vh;
+}
+
+header h1 {
+    text-align: center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 3.5rem;
+    margin-top: 80px;
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+}
+
+.bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -4;
+    filter: brightness(0.45) saturate(1.05);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(2, 6, 23, 0.48), rgba(2, 6, 23, 0.6));
+    z-index: -3;
+}
+
+.spline-wrapper,
+.spline-container {
+    width: 100%;
+    max-width: 920px;
+    margin: 28px auto 0;
+    height: 340px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 40px rgba(2, 6, 23, 0.6);
+}
+
+.spline-wrapper iframe,
+.spline-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    transform: translateZ(0) scale(1);
+    transform-origin: center center;
+    display: block;
+}
+
+.task-item.priority-basse { border-left: 5px solid #6c757d; }   /* gris */
+.task-item.priority-normale { border-left: 5px solid #007bff; } /* bleu */
+.task-item.priority-haute { border-left: 5px solid #dc3545; }   /* rouge */
+
+.task-title.done { text-decoration: line-through; opacity: 0.6; }
+
+
+.container {
+    width: 92%;
+    max-width: 780px;
+    margin: 22px auto;
+    padding: 22px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(8px) saturate(1.05);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 3;
+    position: relative;
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+}
+
+.container h1 {
+    text-align: center;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 38px;
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+}
+
+.add-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.add-form input[type="text"] {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    color: #fff;
+    outline: none;
+    font-size: 15px;
+    transition: box-shadow .15s ease, border-color .15s ease;
+}
+
+.add-form input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.add-form input[type="text"]:focus {
+    box-shadow: 0 6px 18px rgba(43, 89, 255, 0.12);
+    border-color: rgba(43, 89, 255, 0.6);
+}
+
+.btn-add {
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #3d66ff, #2b48e6);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.priority-basse .task-priority {
+    color: #4ade80; 
+}
+
+footer{
+    text-align: center;
+    padding: 18px 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+.priority-normale .task-priority {
+    color: #facc15; 
+}
+
+.priority-haute .task-priority {
+    color: #f87171;
+}
+
+.task-item {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.task-title.done { 
+  text-decoration: line-through; 
+  opacity: 0.6; 
+}
+
+.icon-btn i {
+  font-size: 16px;
+  color: inherit;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(43, 89, 255, 0.22);
+}
+
+.empty {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.72);
+    padding: 18px 0;
+}
+
+.tasks-list {
+    list-style: none;
+    margin-top: 6px;
+    padding: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    margin-bottom: 10px;
+    transition: transform .12s ease, background .12s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-title {
+    font-size: 15px;
+    color: #fff;
+}
+
+.task-title.done {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.6);
+    opacity: 0.85;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+    color: #fff;
+}
+
+.icon-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.icon-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+    box-shadow: 0 8px 26px rgba(2, 6, 23, 0.55);
+}
+
+.btn-delete {
+    color: #ff6b6b;
+    border-color: rgba(255, 107, 107, 0.12);
+}
+
+.btn-delete:hover {
+    box-shadow: 0 8px 22px rgba(255, 107, 107, 0.08);
+}
+
+.btn-done {
+    color: #5ce1a6;
+    border-color: rgba(92, 225, 166, 0.08);
+}
+
+.btn-done:hover {
+    box-shadow: 0 8px 22px rgba(92, 225, 166, 0.06);
+}
+
+@media (max-width: 640px) {
+    .spline-wrapper,
+    .spline-container {
+        height: 220px;
+    }
+
+    .container {
+        padding: 16px;
+        margin: 14px;
+    }
+
+    .btn-add {
+        padding: 9px 12px;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .task-title {
+        font-size: 14px;
+    }
+}

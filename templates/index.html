@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des tâches{% endblock %}
+
+{% block content %}
+<section class="container">
+  <h1>Liste des tâches</h1>
+
+  <!-- Formulaire d'ajout -->
+  <form action="{{ url_for('add_task') }}" method="POST" class="add-form" id="addForm" novalidate>
+    <input type="text" name="title" id="titleInput" placeholder="Nouvelle tâche" autocomplete="off" required />
+    <select name="priority" id="priorityInput" 
+          style="padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255, 255, 255, 0.452); color:#0b0a0a;">
+      <option value="basse">Basse</option>
+      <option value="normale" selected>Normale</option>
+      <option value="haute">Haute</option>
+    </select>
+    <button type="submit" class="btn-add" aria-label="Ajouter">Ajouter</button>
+    <span class="error" id="titleError" aria-live="polite"></span>
+  </form>
+
+  <!-- Recherche -->
+  <input type="text" id="searchInput" placeholder="Rechercher une tâche..." 
+         style="width:100%; padding:10px; margin:12px 0; border-radius:8px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.03); color:#fff;" />
+
+  {% if tasks %}
+  <ul class="tasks-list" id="tasksList">
+    {% for task in tasks %}
+    <li class="task-item {% if task.done %}done{% endif %} priority-{{ task.priority }}">
+      <div class="task-left">
+        <span class="task-title {% if task.done %}done{% endif %}">{{ task.title }}</span>
+        <span class="task-priority">({{ task.priority }})</span>
+      </div>
+      <div class="task-actions">
+        {% if not task.done %}
+        <form action="{{ url_for('done', task_id=task.id) }}" method="POST" class="action-form">
+          <button type="submit" class="icon-btn btn-done" title="Terminer" aria-label="Terminer">
+            <i class="fas fa-check"></i>
+          </button>
+        </form>
+        {% endif %}
+
+        <!-- Modifier -->
+        <button class="icon-btn btn-edit" title="Modifier" 
+                data-id="{{ task.id }}" 
+                data-title="{{ task.title|escape }}" 
+                data-priority="{{ task.priority }}" aria-label="Modifier">
+          <i class="fas fa-edit"></i>
+        </button>
+
+        <form action="{{ url_for('delete', task_id=task.id) }}" method="POST" class="action-form deleteForm">
+          <button type="submit" class="icon-btn btn-delete" title="Supprimer" aria-label="Supprimer">
+            <i class="fas fa-trash"></i>
+          </button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">Aucune tâche pour le moment</p>
+  {% endif %}
+</section>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
